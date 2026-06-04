@@ -22,7 +22,6 @@ class MassReassignDoctorWizard(models.TransientModel):
         history_model = self.env['hospital.doctor.history']
 
         for patient in patients:
-            # close active history records
             old_active = patient.doctor_history_ids.filtered(
                 lambda h: h.active
             )
@@ -30,11 +29,7 @@ class MassReassignDoctorWizard(models.TransientModel):
                 'change_date': self.change_date,
                 'active': False,
             })
-
-            # set new personal doctor
             patient.personal_doctor_id = self.new_doctor_id
-
-            # create new history record
             history_model.create({
                 'patient_id': patient.id,
                 'doctor_id': self.new_doctor_id.id,

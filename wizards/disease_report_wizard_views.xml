@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_disease_report_wizard_form" model="ir.ui.view">
+        <field name="name">disease.report.wizard.form</field>
+        <field name="model">disease.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Disease Monthly Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Doctors">
+                        <field name="doctor_ids"/>
+                        <p class="text-muted">
+                            Leave empty to include all doctors.
+                        </p>
+                    </page>
+                    <page string="Diseases">
+                        <field name="disease_ids"/>
+                        <p class="text-muted">
+                            Leave empty to include all diseases.
+                        </p>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_print_report" type="object"
+                            string="Print Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

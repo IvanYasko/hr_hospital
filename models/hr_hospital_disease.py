@@ -18,11 +18,15 @@ class HrHospitalDisease(models.Model):
         ondelete='restrict',
         index=True,
     )
-    parent_path = fields.Char(index=True, unaccent=False)
+    parent_path = fields.Char(index=True)
     child_ids = fields.One2many(
         comodel_name='hr.hospital.disease',
         inverse_name='parent_id',
         string='Sub-Diseases',
+    )
+    display_name = fields.Char(
+        compute='_compute_display_name',
+        recursive=True,
     )
 
     @api.constrains('parent_id')
@@ -32,7 +36,7 @@ class HrHospitalDisease(models.Model):
                 "You cannot create recursive diseases."
             )
 
-    @api.depends('name', 'parent_id.display_name')
+    @api.depends('name', 'parent_id', 'parent_id.display_name')
     def _compute_display_name(self):
         for record in self:
             if record.parent_id:

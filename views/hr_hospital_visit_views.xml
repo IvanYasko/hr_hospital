@@ -26,6 +26,17 @@
                            statusbar_visible="planned,done,cancelled"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_show_same_disease_visits"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list"
+                                invisible="not disease_id">
+                            <field name="same_disease_count"
+                                   widget="statinfo"
+                                   string="Same Disease"/>
+                        </button>
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>
@@ -51,9 +62,96 @@
         </field>
     </record>
 
+    <record id="view_hr_hospital_visit_calendar" model="ir.ui.view">
+        <field name="name">hr.hospital.visit.calendar</field>
+        <field name="model">hr.hospital.visit</field>
+        <field name="arch" type="xml">
+            <calendar string="Visits"
+                      date_start="planned_date"
+                      color="doctor_id"
+                      mode="month"
+                      quick_create="1">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="disease_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hr_hospital_visit_pivot" model="ir.ui.view">
+        <field name="name">hr.hospital.visit.pivot</field>
+        <field name="model">hr.hospital.visit</field>
+        <field name="arch" type="xml">
+            <pivot string="Visits Analysis">
+                <field name="doctor_id" type="row"/>
+                <field name="planned_date" type="row" interval="month"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hr_hospital_visit_graph" model="ir.ui.view">
+        <field name="name">hr.hospital.visit.graph</field>
+        <field name="model">hr.hospital.visit</field>
+        <field name="arch" type="xml">
+            <graph string="Visits by Month" type="bar" stacked="1">
+                <field name="planned_date" interval="month"/>
+                <field name="disease_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_hr_hospital_visit_search" model="ir.ui.view">
+        <field name="name">hr.hospital.visit.search</field>
+        <field name="model">hr.hospital.visit</field>
+        <field name="arch" type="xml">
+            <search string="Visits">
+                <field name="name"/>
+                <field name="doctor_id"/>
+                <field name="patient_id"/>
+                <field name="disease_id"/>
+                <separator/>
+                <filter name="filter_planned"
+                        string="Planned"
+                        domain="[('state', '=', 'planned')]"/>
+                <filter name="filter_done"
+                        string="Done"
+                        domain="[('state', '=', 'done')]"/>
+                <filter name="filter_cancelled"
+                        string="Cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_current_year"
+                        string="Current Year"
+                        domain="[('planned_date', '&gt;=', (context_today()).strftime('%Y-01-01'))]"/>
+                <separator/>
+                <filter name="group_by_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"/>
+                <filter name="group_by_doctor"
+                        string="Doctor"
+                        context="{'group_by': 'doctor_id'}"/>
+                <filter name="group_by_disease"
+                        string="Disease"
+                        context="{'group_by': 'disease_id'}"/>
+                <filter name="group_by_month"
+                        string="Month"
+                        context="{'group_by': 'planned_date:month'}"/>
+                <searchpanel>
+                    <field name="doctor_id"
+                           string="Doctor"
+                           select="multi"
+                           enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
     <record id="action_hr_hospital_visit" model="ir.actions.act_window">
         <field name="name">Visits</field>
         <field name="res_model">hr.hospital.visit</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_hr_hospital_visit_search"/>
+        <field name="context">{'search_default_group_by_state': 1}</field>
     </record>
 </odoo>

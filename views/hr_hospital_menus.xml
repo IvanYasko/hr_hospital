@@ -33,7 +33,6 @@
         action="action_hr_hospital_disease"
         sequence="40"/>
 
-    <!-- Configuration submenu -->
     <menuitem
         id="menu_hr_hospital_configuration"
         name="Configuration"

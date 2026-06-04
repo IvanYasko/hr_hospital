@@ -31,4 +31,26 @@
         <field name="blood_group">b_pos</field>
         <field name="mentor_id" ref="doctor_smith"/>
     </record>
+
+    <record id="doctor_green" model="hr.hospital.doctor">
+        <field name="name">Dr. Anna Green</field>
+        <field name="specialty">Pediatrics</field>
+        <field name="phone">+380504567890</field>
+        <field name="category_id" ref="doctor_category_intern"/>
+        <field name="gender">female</field>
+        <field name="birth_date">1998-07-19</field>
+        <field name="blood_group">a_neg</field>
+        <field name="mentor_id" ref="doctor_brown"/>
+    </record>
+
+    <record id="doctor_black" model="hr.hospital.doctor">
+        <field name="name">Dr. Daniel Black</field>
+        <field name="specialty">Neurology</field>
+        <field name="phone">+380505678901</field>
+        <field name="category_id" ref="doctor_category_intern"/>
+        <field name="gender">male</field>
+        <field name="birth_date">1999-11-05</field>
+        <field name="blood_group">o_neg</field>
+        <field name="mentor_id" ref="doctor_smith"/>
+    </record>
 </odoo>

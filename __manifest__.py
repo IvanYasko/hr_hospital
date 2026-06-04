@@ -1,6 +1,6 @@
 {
     'name': 'HR Hospital',
-    'version': '19.0.2.0.0',
+    'version': '19.0.3.0.0',
     'summary': 'Hospital management: doctors, patients, diseases, visits',
     'description': """
 HR Hospital
@@ -8,8 +8,9 @@ HR Hospital
 Hospital automation:
 - Doctors, Patients, Diseases (hierarchical), Visits
 - Doctor categories, personal-doctor history
-- Abstract medical info mixin (blood group, gender, birth date, age)
-- Wizards: mass reassign personal doctor, visit report
+- Abstract medical info mixin
+- Wizards: mass reassign personal doctor, visit report, disease report
+- Multiple views: list, form, calendar, kanban, pivot, graph, search, searchpanel
     """,
     'author': 'Ivan Yasko',
     'website': 'https://github.com/IvanYasko',
@@ -28,6 +29,7 @@ Hospital automation:
         'views/hr_hospital_doctor_history_views.xml',
         'wizards/mass_reassign_doctor_wizard_views.xml',
         'wizards/visit_report_wizard_views.xml',
+        'wizards/disease_report_wizard_views.xml',
         'views/hr_hospital_menus.xml',
     ],
     'demo': [

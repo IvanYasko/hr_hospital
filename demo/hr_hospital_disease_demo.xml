@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Root categories -->
     <record id="disease_respiratory" model="hr.hospital.disease">
         <field name="name">Respiratory Diseases</field>
         <field name="code">J00-J99</field>
@@ -11,7 +10,6 @@
         <field name="code">I00-I99</field>
     </record>
 
-    <!-- Children -->
     <record id="disease_bronchitis" model="hr.hospital.disease">
         <field name="name">Bronchitis</field>
         <field name="code">J20</field>

@@ -14,10 +14,7 @@ class HrHospitalDoctorCategory(models.Model):
         string='Doctors',
     )
 
-    _sql_constraints = [
-        (
-            'name_unique',
-            'UNIQUE(name)',
-            'Doctor category name must be unique.',
-        ),
-    ]
+    _name_unique = models.Constraint(
+        'UNIQUE(name)',
+        'Doctor category name must be unique.',
+    )

@@ -29,6 +29,12 @@ class HrHospitalDoctor(models.Model):
         domain="[('is_intern', '=', False), ('id', '!=', id)]",
         help='Doctor who supervises an intern',
     )
+    # Reverse relation: doctors mentored by this doctor
+    intern_ids = fields.One2many(
+        comodel_name='hr.hospital.doctor',
+        inverse_name='mentor_id',
+        string='Interns',
+    )
 
     @api.depends('category_id', 'category_id.name')
     def _compute_is_intern(self):
@@ -45,7 +51,22 @@ class HrHospitalDoctor(models.Model):
                 raise ValidationError(
                     "A mentor cannot be an intern."
                 )
-            if record.is_intern and record.mentor_id and record.mentor_id.id == record.id:
+            if record.mentor_id and record.mentor_id.id == record.id:
                 raise ValidationError(
                     "Doctor cannot be a mentor for themselves."
                 )
+
+    def action_create_visit(self):
+        """Quick-create a visit from doctor card/kanban."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'New Visit',
+            'res_model': 'hr.hospital.visit',
+            'view_mode': 'form',
+            'target': 'current',
+            'context': {
+                'default_doctor_id': self.id,
+                'default_state': 'planned',
+            },
+        }
