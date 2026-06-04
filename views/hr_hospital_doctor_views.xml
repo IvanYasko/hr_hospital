@@ -93,7 +93,12 @@
                 <field name="phone"/>
                 <field name="is_intern"/>
                 <field name="category_id"/>
+                <field name="intern_names"/>
                 <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                        <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                    </t>
                     <t t-name="card">
                         <div class="oe_kanban_global_click p-2">
                             <div class="d-flex justify-content-between">
@@ -102,8 +107,17 @@
                             <div class="text-muted">
                                 <field name="specialty"/>
                             </div>
-                            <div>
-                                <field name="phone"/>
+                            <div class="mt-1">
+                                <span class="badge text-bg-info">
+                                    <field name="category_id"/>
+                                </span>
+                            </div>
+                            <div t-if="record.intern_names.raw_value"
+                                 class="mt-2">
+                                <strong class="small">Interns:</strong>
+                                <span class="small">
+                                    <field name="intern_names"/>
+                                </span>
                             </div>
                             <div class="mt-2">
                                 <button name="action_create_visit"

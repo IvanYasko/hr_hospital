@@ -35,6 +35,27 @@ class HrHospitalDoctor(models.Model):
         inverse_name='mentor_id',
         string='Interns',
     )
+    visit_ids = fields.One2many(
+        comodel_name='hr.hospital.visit',
+        inverse_name='doctor_id',
+        string='Visits',
+    )
+    patient_ids = fields.One2many(
+        comodel_name='hr.hospital.patient',
+        inverse_name='personal_doctor_id',
+        string='Personal Patients',
+    )
+    intern_names = fields.Char(
+        string='Intern Names',
+        compute='_compute_intern_names',
+    )
+
+    @api.depends('intern_ids', 'intern_ids.name')
+    def _compute_intern_names(self):
+        for record in self:
+            record.intern_names = ', '.join(
+                record.intern_ids.mapped('name')
+            )
 
     @api.depends('category_id', 'category_id.name')
     def _compute_is_intern(self):
