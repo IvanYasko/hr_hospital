@@ -6,10 +6,12 @@
         <field name="arch" type="xml">
             <list string="Visits">
                 <field name="name"/>
-                <field name="visit_date"/>
+                <field name="planned_date"/>
+                <field name="actual_date"/>
                 <field name="doctor_id"/>
                 <field name="patient_id"/>
                 <field name="disease_id"/>
+                <field name="state"/>
             </list>
         </field>
     </record>
@@ -19,17 +21,31 @@
         <field name="model">hr.hospital.visit</field>
         <field name="arch" type="xml">
             <form string="Visit">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="planned,done,cancelled"/>
+                </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="visit_date"/>
-                        <field name="doctor_id"/>
-                        <field name="patient_id"/>
-                        <field name="disease_id"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="planned_date"/>
+                            <field name="actual_date"/>
+                        </group>
+                        <group>
+                            <field name="doctor_id"/>
+                            <field name="patient_id"/>
+                            <field name="disease_id"/>
+                        </group>
                     </group>
-                    <group string="Notes">
-                        <field name="notes" nolabel="1"/>
-                    </group>
+                    <notebook>
+                        <page string="Epicrisis / Summary">
+                            <field name="summary"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

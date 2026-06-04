@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="visit_1" model="hr.hospital.visit">
+        <field name="name">V-001</field>
+        <field name="state">done</field>
+        <field name="planned_date">2024-09-10 10:00:00</field>
+        <field name="actual_date">2024-09-10 10:05:00</field>
+        <field name="doctor_id" ref="doctor_smith"/>
+        <field name="patient_id" ref="patient_petrov"/>
+        <field name="disease_id" ref="disease_hypertension"/>
+        <field name="summary"><![CDATA[<p>Blood pressure stabilized.</p>]]></field>
+    </record>
+
+    <record id="visit_2" model="hr.hospital.visit">
+        <field name="name">V-002</field>
+        <field name="state">done</field>
+        <field name="planned_date">2024-09-12 11:00:00</field>
+        <field name="actual_date">2024-09-12 11:10:00</field>
+        <field name="doctor_id" ref="doctor_brown"/>
+        <field name="patient_id" ref="patient_sydorova"/>
+        <field name="disease_id" ref="disease_flu"/>
+        <field name="summary"><![CDATA[<p>Prescribed rest and fluids.</p>]]></field>
+    </record>
+
+    <record id="visit_3" model="hr.hospital.visit">
+        <field name="name">V-003</field>
+        <field name="state">planned</field>
+        <field name="planned_date">2026-06-15 09:00:00</field>
+        <field name="doctor_id" ref="doctor_brown"/>
+        <field name="patient_id" ref="patient_kovalenko"/>
+        <field name="disease_id" ref="disease_diabetes"/>
+    </record>
+
+    <record id="visit_4" model="hr.hospital.visit">
+        <field name="name">V-004</field>
+        <field name="state">planned</field>
+        <field name="planned_date">2026-06-20 14:30:00</field>
+        <field name="doctor_id" ref="doctor_smith"/>
+        <field name="patient_id" ref="patient_petrov"/>
+    </record>
+
+    <record id="visit_5" model="hr.hospital.visit">
+        <field name="name">V-005</field>
+        <field name="state">cancelled</field>
+        <field name="planned_date">2024-08-22 16:00:00</field>
+        <field name="doctor_id" ref="doctor_white"/>
+        <field name="patient_id" ref="patient_sydorova"/>
+    </record>
+
+    <record id="visit_6" model="hr.hospital.visit">
+        <field name="name">V-006</field>
+        <field name="state">done</field>
+        <field name="planned_date">2024-10-01 12:00:00</field>
+        <field name="actual_date">2024-10-01 12:15:00</field>
+        <field name="doctor_id" ref="doctor_smith"/>
+        <field name="patient_id" ref="patient_kovalenko"/>
+        <field name="disease_id" ref="disease_diabetes"/>
+        <field name="summary"><![CDATA[<p>Adjusted medication dosage.</p>]]></field>
+    </record>
+</odoo>

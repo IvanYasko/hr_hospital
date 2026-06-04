@@ -7,7 +7,9 @@
             <list string="Patients">
                 <field name="name"/>
                 <field name="birth_date"/>
+                <field name="age"/>
                 <field name="gender"/>
+                <field name="personal_doctor_id"/>
                 <field name="phone"/>
             </list>
         </field>
@@ -20,11 +22,31 @@
             <form string="Patient">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="birth_date"/>
-                        <field name="gender"/>
-                        <field name="phone"/>
+                        <group string="Personal">
+                            <field name="name"/>
+                            <field name="gender"/>
+                            <field name="birth_date"/>
+                            <field name="age"/>
+                            <field name="blood_group"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Medical">
+                            <field name="personal_doctor_id"/>
+                            <field name="insurance_policy_number"/>
+                        </group>
                     </group>
+                    <notebook>
+                        <page string="Doctor History">
+                            <field name="doctor_history_ids">
+                                <list>
+                                    <field name="doctor_id"/>
+                                    <field name="appointment_date"/>
+                                    <field name="change_date"/>
+                                    <field name="active" widget="boolean"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -34,5 +56,24 @@
         <field name="name">Patients</field>
         <field name="res_model">hr.hospital.patient</field>
         <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Action menu entries -->
+    <record id="action_mass_reassign_doctor" model="ir.actions.act_window">
+        <field name="name">Mass Reassign Personal Doctor</field>
+        <field name="res_model">mass.reassign.doctor.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_hr_hospital_patient"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_visit_report_from_patient" model="ir.actions.act_window">
+        <field name="name">Visit Report</field>
+        <field name="res_model">visit.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_hr_hospital_patient"/>
+        <field name="binding_view_types">list,form</field>
     </record>
 </odoo>

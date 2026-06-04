@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_visit_report_wizard_form" model="ir.ui.view">
+        <field name="name">visit.report.wizard.form</field>
+        <field name="model">visit.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Visit Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="only_done"/>
+                        <field name="disease_id"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Doctors">
+                        <field name="doctor_ids"/>
+                    </page>
+                    <page string="Patients">
+                        <field name="patient_ids"/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_show_report" type="object"
+                            string="Show Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

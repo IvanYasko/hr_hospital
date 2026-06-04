@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root categories -->
+    <record id="disease_respiratory" model="hr.hospital.disease">
+        <field name="name">Respiratory Diseases</field>
+        <field name="code">J00-J99</field>
+    </record>
+
+    <record id="disease_cardio" model="hr.hospital.disease">
+        <field name="name">Cardiovascular Diseases</field>
+        <field name="code">I00-I99</field>
+    </record>
+
+    <!-- Children -->
+    <record id="disease_bronchitis" model="hr.hospital.disease">
+        <field name="name">Bronchitis</field>
+        <field name="code">J20</field>
+        <field name="parent_id" ref="disease_respiratory"/>
+    </record>
+
+    <record id="disease_pneumonia" model="hr.hospital.disease">
+        <field name="name">Pneumonia</field>
+        <field name="code">J18</field>
+        <field name="parent_id" ref="disease_respiratory"/>
+    </record>
+
+    <record id="disease_ischemic" model="hr.hospital.disease">
+        <field name="name">Ischemic Heart Disease</field>
+        <field name="code">I25</field>
+        <field name="parent_id" ref="disease_cardio"/>
+    </record>
+</odoo>

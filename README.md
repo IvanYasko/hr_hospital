@@ -1,71 +1,68 @@
 # hr_hospital
 
-Odoo 19 module for hospital management.
+Odoo 19 module for hospital management — extended version (Block 3).
 
 ## Features
 
-- **Doctors** registry with mentor relationship
-- **Patients** registry with personal data
-- **Diseases** catalog (master data, pre-loaded)
-- **Patient Visits** tracking (doctor + patient + disease)
-- Full access for `base.group_user` group
-- Form and list views for all models
-- Top-level **Hospital** menu with submenus
+### Models
+- **Doctor Category** (`hospital.doctor.category`) — with SQL unique-name constraint and 3 master records (Intern, Specialist, Top Category)
+- **Personal Doctor History** (`hospital.doctor.history`) — tracks patient↔doctor assignments with onchange validation and computed display_name
+- **Medic Info** (`hospital.medic.info`) — abstract mixin (blood group, gender, birth date, age)
+- **Patient** — extends medic info, adds personal doctor / history / insurance policy
+- **Doctor** — extends medic info, adds category, system user, computed `is_intern` flag, mentor with constraints
+- **Visit** — adds status (planned/done/cancelled), planned & actual dates, HTML summary, disease link; cannot edit dates/doctor or delete/archive a Done visit
+- **Disease** — hierarchical (parent_id + parent_store), display_name shows full path, anti-recursion check
+
+### Wizards (TransientModel)
+- **Mass Reassign Personal Doctor** — from Patients list "Action" menu, updates personal doctor and creates history records
+- **Visit Report** — from Doctors and Patients (list/form) "Action" menu, auto-fills selected records, returns filtered visit list
 
 ## Installation
 
-1. Copy the `hr_hospital` folder to your custom_addons directory:
-   ```
-   ~/odoo-source/custom_addons/hr_hospital
-   ```
+```bash
+mkdir -p ~/odoo-source/custom_addons
+# Copy hr_hospital folder into ~/odoo-source/custom_addons/
 
-2. Make sure `custom_addons` is in your `--addons-path`.
+cd ~/odoo-source
+source venv/bin/activate
 
-3. Create a database (or use existing):
-   ```bash
-   createdb -U odoo hospital_dev
-   ```
+# Fresh database recommended (drop old hospital_dev first if you had it)
+dropdb -U odoo hospital_dev 2>/dev/null
+createdb -U odoo hospital_dev
 
-4. Start Odoo with the module installation flag:
-   ```bash
-   cd ~/odoo-source
-   source venv/bin/activate
-   python odoo-bin -d hospital_dev \
-     --db_host=localhost --db_user=odoo --db_password= \
-     --addons-path=addons,custom_addons \
-     --http-port=8069 \
-     --without-demo=False \
-     -i hr_hospital
-   ```
+python odoo-bin -d hospital_dev \
+  --db_host=localhost --db_user=odoo --db_password= \
+  --addons-path=addons,custom_addons \
+  --http-port=8069 \
+  --without-demo=False \
+  -i hr_hospital
+```
 
-5. Open http://localhost:8069, log in as `admin` / `admin`, click the **Hospital** menu.
+Open http://localhost:8069 → log in `admin`/`admin` → menu **Hospital**.
 
 ## Structure
 
 ```
 hr_hospital/
-├── __init__.py
-├── __manifest__.py
-├── README.md
+├── __init__.py, __manifest__.py, README.md, .gitignore
 ├── models/
-│   ├── __init__.py
-│   ├── hr_hospital_disease.py
+│   ├── hospital_medic_info.py            # abstract mixin
+│   ├── hr_hospital_disease.py             # hierarchical
+│   ├── hr_hospital_doctor_category.py
 │   ├── hr_hospital_doctor.py
 │   ├── hr_hospital_patient.py
+│   ├── hr_hospital_doctor_history.py
 │   └── hr_hospital_visit.py
+├── wizards/
+│   ├── mass_reassign_doctor_wizard.py
+│   ├── mass_reassign_doctor_wizard_views.xml
+│   ├── visit_report_wizard.py
+│   └── visit_report_wizard_views.xml
 ├── security/
 │   └── ir.model.access.csv
-├── views/
-│   ├── hr_hospital_disease_views.xml
-│   ├── hr_hospital_doctor_views.xml
-│   ├── hr_hospital_patient_views.xml
-│   ├── hr_hospital_visit_views.xml
-│   └── hr_hospital_menus.xml
-├── data/
-│   └── hr_hospital_disease_data.xml      # master data: 3 diseases
-└── demo/
-    ├── hr_hospital_doctor_demo.xml       # demo: 3 doctors
-    └── hr_hospital_patient_demo.xml      # demo: 3 patients
+├── views/   (1 file per model + menus)
+├── data/    (master: 3 diseases, 3 doctor categories)
+└── demo/    (5 diseases hierarchy, 3 doctors, 3 patients, 4 history, 6 visits)
 ```
 
 ## License

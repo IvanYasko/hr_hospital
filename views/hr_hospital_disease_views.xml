@@ -5,8 +5,9 @@
         <field name="model">hr.hospital.disease</field>
         <field name="arch" type="xml">
             <list string="Diseases">
-                <field name="name"/>
+                <field name="display_name" string="Name"/>
                 <field name="code"/>
+                <field name="parent_id" optional="show"/>
             </list>
         </field>
     </record>
@@ -20,8 +21,19 @@
                     <group>
                         <field name="name"/>
                         <field name="code"/>
-                        <field name="description"/>
+                        <field name="parent_id"/>
                     </group>
+                    <field name="description"/>
+                    <notebook>
+                        <page string="Sub-Diseases">
+                            <field name="child_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

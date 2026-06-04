@@ -4,12 +4,20 @@
         <field name="name">Dr. John Smith</field>
         <field name="specialty">Cardiology</field>
         <field name="phone">+380501234567</field>
+        <field name="category_id" ref="doctor_category_top"/>
+        <field name="gender">male</field>
+        <field name="birth_date">1970-05-12</field>
+        <field name="blood_group">o_pos</field>
     </record>
 
     <record id="doctor_brown" model="hr.hospital.doctor">
         <field name="name">Dr. Emily Brown</field>
         <field name="specialty">Therapy</field>
         <field name="phone">+380502345678</field>
+        <field name="category_id" ref="doctor_category_specialist"/>
+        <field name="gender">female</field>
+        <field name="birth_date">1985-09-23</field>
+        <field name="blood_group">a_pos</field>
         <field name="mentor_id" ref="doctor_smith"/>
     </record>
 
@@ -17,6 +25,10 @@
         <field name="name">Dr. Michael White</field>
         <field name="specialty">Endocrinology</field>
         <field name="phone">+380503456789</field>
+        <field name="category_id" ref="doctor_category_intern"/>
+        <field name="gender">male</field>
+        <field name="birth_date">1995-03-08</field>
+        <field name="blood_group">b_pos</field>
         <field name="mentor_id" ref="doctor_smith"/>
     </record>
 </odoo>

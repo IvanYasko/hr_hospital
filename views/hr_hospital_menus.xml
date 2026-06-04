@@ -20,16 +20,37 @@
         sequence="20"/>
 
     <menuitem
-        id="menu_hr_hospital_diseases"
-        name="Diseases"
-        parent="menu_hr_hospital_root"
-        action="action_hr_hospital_disease"
-        sequence="30"/>
-
-    <menuitem
         id="menu_hr_hospital_visits"
         name="Visits"
         parent="menu_hr_hospital_root"
         action="action_hr_hospital_visit"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_hr_hospital_diseases"
+        name="Diseases"
+        parent="menu_hr_hospital_root"
+        action="action_hr_hospital_disease"
         sequence="40"/>
+
+    <!-- Configuration submenu -->
+    <menuitem
+        id="menu_hr_hospital_configuration"
+        name="Configuration"
+        parent="menu_hr_hospital_root"
+        sequence="90"/>
+
+    <menuitem
+        id="menu_hospital_doctor_category"
+        name="Doctor Categories"
+        parent="menu_hr_hospital_configuration"
+        action="action_hospital_doctor_category"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_hospital_doctor_history"
+        name="Doctor History"
+        parent="menu_hr_hospital_configuration"
+        action="action_hospital_doctor_history"
+        sequence="20"/>
 </odoo>
