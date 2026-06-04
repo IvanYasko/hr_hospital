@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Make built-in admin a hospital administrator -->
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[(4, ref('hr_hospital.group_hospital_admin'))]"/>
+    </record>
+</odoo>

@@ -1,9 +1,17 @@
+"""Abstract mixin providing common medical-profile fields and age calculation."""
+
 from datetime import date
 
 from odoo import api, fields, models
 
 
 class HospitalMedicInfo(models.AbstractModel):
+    """Abstract model providing medical info fields.
+
+    Used by both :class:`HrHospitalDoctor` and :class:`HrHospitalPatient`
+    to share blood group, gender, birth date and computed age.
+    """
+
     _name = 'hospital.medic.info'
     _description = 'Medical Info Mixin'
 
@@ -33,6 +41,11 @@ class HospitalMedicInfo(models.AbstractModel):
 
     @api.depends('birth_date')
     def _compute_age(self):
+        """Compute current age in full years from ``birth_date``.
+
+        Uses today's date and decrements the year if the birthday has not
+        occurred yet this year. Sets age to ``0`` when ``birth_date`` is empty.
+        """
         today = date.today()
         for record in self:
             if record.birth_date:

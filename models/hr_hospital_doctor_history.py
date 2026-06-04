@@ -1,7 +1,16 @@
+"""Record of patient's personal-doctor assignments over time."""
+
 from odoo import _, api, fields, models
 
 
 class HospitalDoctorHistory(models.Model):
+    """One row per personal-doctor assignment for a patient.
+
+    Maintains an audit trail when a patient's personal doctor is changed:
+    the old assignment is closed (active=False, change_date set) and a new
+    active row is created.
+    """
+
     _name = 'hospital.doctor.history'
     _description = 'Personal Doctor History'
     _order = 'appointment_date desc, id desc'
@@ -28,6 +37,10 @@ class HospitalDoctorHistory(models.Model):
 
     @api.onchange('appointment_date', 'change_date')
     def _onchange_change_date(self):
+        """Warn the user when change_date precedes appointment_date.
+
+        :return: A warning dictionary for the client, or ``None``.
+        """
         for record in self:
             if (
                 record.appointment_date
@@ -50,6 +63,7 @@ class HospitalDoctorHistory(models.Model):
         'appointment_date',
     )
     def _compute_display_name(self):
+        """Render a human-readable label combining patient, doctor and date."""
         for record in self:
             patient = record.patient_id.name or ''
             doctor = record.doctor_id.name or ''

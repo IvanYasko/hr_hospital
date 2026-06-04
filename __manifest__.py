@@ -1,17 +1,13 @@
 {
     'name': 'HR Hospital',
-    'version': '19.0.4.0.0',
+    'version': '19.0.5.0.0',
     'summary': 'Hospital management: doctors, patients, diseases, visits',
     'description': """
 HR Hospital
 ===========
-Hospital automation:
-- Doctors, Patients, Diseases (hierarchical), Visits
-- Doctor categories, personal-doctor history
-- Abstract medical info mixin
-- Wizards: mass reassign personal doctor, visit report, disease report
-- Multiple views: list, form, calendar, kanban (with menu), pivot, graph, search, searchpanel
-- PDF report for doctors with colored visit-status badges
+Hospital automation with role-based access (Patient/Intern/Doctor/Manager/
+Administrator), PDF reports, multiple views, wizards, Ukrainian translation
+and unit tests.
     """,
     'author': 'Ivan Yasko',
     'website': 'https://github.com/IvanYasko',
@@ -19,7 +15,9 @@ Hospital automation:
     'category': 'Healthcare',
     'depends': ['base', 'mail', 'web'],
     'data': [
+        'security/hr_hospital_groups.xml',
         'security/ir.model.access.csv',
+        'security/hr_hospital_security.xml',
         'data/hr_hospital_disease_data.xml',
         'data/hr_hospital_doctor_category_data.xml',
         'views/hr_hospital_doctor_category_views.xml',
@@ -41,6 +39,7 @@ Hospital automation:
         'demo/hr_hospital_patient_demo.xml',
         'demo/hr_hospital_doctor_history_demo.xml',
         'demo/hr_hospital_visit_demo.xml',
+        'demo/hr_hospital_users_demo.xml',
     ],
     'installable': True,
     'application': True,

@@ -1,13 +1,22 @@
+"""Patient model linking medical info, visits and personal doctor history."""
+
 from odoo import api, fields, models
 
 
 class HrHospitalPatient(models.Model):
+    """Hospital patient with personal doctor history and visit relations."""
+
     _name = 'hr.hospital.patient'
     _description = 'Patient'
     _inherit = ['hospital.medic.info']
 
     name = fields.Char(string='Name', required=True)
     phone = fields.Char(string='Phone')
+    user_id = fields.Many2one(
+        comodel_name='res.users',
+        string='Related User',
+        help='Linked Odoo user for portal access (so patient sees own visits).',
+    )
     personal_doctor_id = fields.Many2one(
         comodel_name='hr.hospital.doctor',
         string='Personal Doctor',
@@ -33,11 +42,16 @@ class HrHospitalPatient(models.Model):
 
     @api.depends('visit_ids')
     def _compute_visit_count(self):
+        """Count visits for stat button display on patient form."""
         for record in self:
             record.visit_count = len(record.visit_ids)
 
     def action_show_visits(self):
-        """Open visits filtered by this patient."""
+        """Open the visits list filtered by this patient (stat button).
+
+        :return: Window action listing all visits of this patient.
+        :rtype: dict
+        """
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
@@ -49,7 +63,13 @@ class HrHospitalPatient(models.Model):
         }
 
     def action_create_visit(self):
-        """Quick-create a visit for this patient (Header button)."""
+        """Open a new-visit form pre-filled with this patient and their doctor.
+
+        Used by the form header button to enable quick scheduling.
+
+        :return: Window action that creates a new planned visit.
+        :rtype: dict
+        """
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',

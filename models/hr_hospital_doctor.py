@@ -1,8 +1,16 @@
+"""Doctor model with mentor/intern hierarchy and quick-action helpers."""
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
 class HrHospitalDoctor(models.Model):
+    """Hospital doctor with category, mentor relation, and visit/patient access.
+
+    Doctors flagged with a category whose name contains ``intern`` (case
+    insensitive) cannot themselves act as mentors.
+    """
+
     _name = 'hr.hospital.doctor'
     _description = 'Doctor'
     _inherit = ['hospital.medic.info']
@@ -17,6 +25,7 @@ class HrHospitalDoctor(models.Model):
     user_id = fields.Many2one(
         comodel_name='res.users',
         string='System User',
+        help='Used by record rules to identify the doctor in the system.',
     )
     is_intern = fields.Boolean(
         string='Is Intern',
@@ -29,7 +38,6 @@ class HrHospitalDoctor(models.Model):
         domain="[('is_intern', '=', False), ('id', '!=', id)]",
         help='Doctor who supervises an intern',
     )
-    # Reverse relation: doctors mentored by this doctor
     intern_ids = fields.One2many(
         comodel_name='hr.hospital.doctor',
         inverse_name='mentor_id',
@@ -52,6 +60,7 @@ class HrHospitalDoctor(models.Model):
 
     @api.depends('intern_ids', 'intern_ids.name')
     def _compute_intern_names(self):
+        """Compute a comma-separated string of intern names for kanban."""
         for record in self:
             record.intern_names = ', '.join(
                 record.intern_ids.mapped('name')
@@ -59,6 +68,7 @@ class HrHospitalDoctor(models.Model):
 
     @api.depends('category_id', 'category_id.name')
     def _compute_is_intern(self):
+        """Mark a doctor as intern when their category name contains 'intern'."""
         for record in self:
             cat = record.category_id
             record.is_intern = bool(
@@ -67,6 +77,10 @@ class HrHospitalDoctor(models.Model):
 
     @api.constrains('mentor_id', 'is_intern')
     def _check_mentor_not_intern(self):
+        """Ensure a mentor is not themselves an intern, nor self-mentoring.
+
+        :raises ValidationError: If the chosen mentor is an intern or self.
+        """
         for record in self:
             if record.mentor_id and record.mentor_id.is_intern:
                 raise ValidationError(
@@ -78,7 +92,11 @@ class HrHospitalDoctor(models.Model):
                 )
 
     def action_create_visit(self):
-        """Quick-create a visit from doctor card/kanban."""
+        """Open a new visit form pre-filled with this doctor.
+
+        :return: Window action that creates a new visit linked to this doctor.
+        :rtype: dict
+        """
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',

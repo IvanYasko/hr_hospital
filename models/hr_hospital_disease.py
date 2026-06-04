@@ -1,17 +1,26 @@
+"""Disease classifier model with hierarchical (parent/child) structure."""
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
 class HrHospitalDisease(models.Model):
+    """Disease classifier supporting hierarchical categorization.
+
+    Uses ``_parent_store`` for efficient querying of the hierarchy.
+    Display name recursively concatenates parents (e.g.
+    ``Cardiovascular / Ischemic Heart Disease``).
+    """
+
     _name = 'hr.hospital.disease'
     _description = 'Disease'
     _parent_name = 'parent_id'
     _parent_store = True
     _order = 'parent_path, name'
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(string='Name', required=True, translate=True)
     code = fields.Char(string='Code')
-    description = fields.Text(string='Description')
+    description = fields.Text(string='Description', translate=True)
     parent_id = fields.Many2one(
         comodel_name='hr.hospital.disease',
         string='Parent Disease',
@@ -31,13 +40,22 @@ class HrHospitalDisease(models.Model):
 
     @api.constrains('parent_id')
     def _check_parent_id(self):
-        if not self._check_recursion():
+        """Prevent recursive (loop) parent assignment.
+
+        :raises ValidationError: If the hierarchy contains a cycle.
+        """
+        if self._has_cycle():
             raise ValidationError(
                 "You cannot create recursive diseases."
             )
 
     @api.depends('name', 'parent_id', 'parent_id.display_name')
     def _compute_display_name(self):
+        """Build a slash-joined display name from the full parent chain.
+
+        For a disease "Pneumonia" whose parent is "Respiratory Diseases",
+        the result is ``"Respiratory Diseases / Pneumonia"``.
+        """
         for record in self:
             if record.parent_id:
                 record.display_name = (
