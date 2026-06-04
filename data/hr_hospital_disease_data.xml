@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="disease_flu" model="hr.hospital.disease">
+        <field name="name">Influenza</field>
+        <field name="code">J11</field>
+        <field name="description">Acute viral respiratory infection</field>
+    </record>
+
+    <record id="disease_hypertension" model="hr.hospital.disease">
+        <field name="name">Hypertension</field>
+        <field name="code">I10</field>
+        <field name="description">Persistently elevated blood pressure</field>
+    </record>
+
+    <record id="disease_diabetes" model="hr.hospital.disease">
+        <field name="name">Diabetes Mellitus Type 2</field>
+        <field name="code">E11</field>
+        <field name="description">Chronic metabolic disorder</field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="patient_petrov" model="hr.hospital.patient">
+        <field name="name">Ivan Petrov</field>
+        <field name="birth_date">1985-03-15</field>
+        <field name="gender">male</field>
+        <field name="phone">+380671112233</field>
+    </record>
+
+    <record id="patient_sydorova" model="hr.hospital.patient">
+        <field name="name">Olena Sydorova</field>
+        <field name="birth_date">1992-07-22</field>
+        <field name="gender">female</field>
+        <field name="phone">+380672223344</field>
+    </record>
+
+    <record id="patient_kovalenko" model="hr.hospital.patient">
+        <field name="name">Andriy Kovalenko</field>
+        <field name="birth_date">1978-11-30</field>
+        <field name="gender">male</field>
+        <field name="phone">+380673334455</field>
+    </record>
+</odoo>

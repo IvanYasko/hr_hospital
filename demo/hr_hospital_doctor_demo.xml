@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="doctor_smith" model="hr.hospital.doctor">
+        <field name="name">Dr. John Smith</field>
+        <field name="specialty">Cardiology</field>
+        <field name="phone">+380501234567</field>
+    </record>
+
+    <record id="doctor_brown" model="hr.hospital.doctor">
+        <field name="name">Dr. Emily Brown</field>
+        <field name="specialty">Therapy</field>
+        <field name="phone">+380502345678</field>
+        <field name="mentor_id" ref="doctor_smith"/>
+    </record>
+
+    <record id="doctor_white" model="hr.hospital.doctor">
+        <field name="name">Dr. Michael White</field>
+        <field name="specialty">Endocrinology</field>
+        <field name="phone">+380503456789</field>
+        <field name="mentor_id" ref="doctor_smith"/>
+    </record>
+</odoo>
